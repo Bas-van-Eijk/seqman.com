@@ -1,75 +1,49 @@
-# Nuxt Minimal Starter
+# seqman.com
 
-Look at the [Nuxt documentation](https://nuxt.com/docs/getting-started/introduction) to learn more.
+Marketing site and documentation for [StepDeq](https://www.seqman.com) — a step sequencer and drum machine for the Elgato Stream Deck.
+
+Built with [Nuxt 4](https://nuxt.com) + [@nuxt/content](https://content.nuxt.com). Deployed to GitHub Pages via GitHub Actions.
 
 ## Setup
 
-Make sure to install dependencies:
-
 ```bash
-# npm
 npm install
-
-# pnpm
-pnpm install
-
-# yarn
-yarn install
-
-# bun
-bun install
+npm run dev      # http://localhost:3000
 ```
 
-## Development Server
+## Build & Deploy
 
-Start the development server on `http://localhost:3000`:
+Pushes to `main` trigger `.github/workflows/deploy.yml` which builds and deploys to GitHub Pages.
 
 ```bash
-# npm
-npm run dev
-
-# pnpm
-pnpm dev
-
-# yarn
-yarn dev
-
-# bun
-bun run dev
+npm run build    # production build (github_pages preset)
+npm run preview  # local preview of the production build
 ```
 
-## Production
+## Project Structure
 
-Build the application for production:
-
-```bash
-# npm
-npm run build
-
-# pnpm
-pnpm build
-
-# yarn
-yarn build
-
-# bun
-bun run build
+```
+content/            Markdown content (Manual, Features, FAQ)
+app/
+  pages/            Vue page routes
+    kit-builder.vue Kit Builder — create drum & keys kits in the browser
+  components/       Shared Vue components
+  composables/      Shared composables (useSamples)
+public/             Static assets (favicons, robots.txt)
 ```
 
-Locally preview production build:
+## Content
 
-```bash
-# npm
-npm run preview
+Product documentation lives in `content/` as Markdown and is rendered by `@nuxt/content`. The plugin source code (`../seq1`) is the source of truth for product behavior; docs follow code.
 
-# pnpm
-pnpm preview
+The three content files are copies of the plugin docs. Edit them in `seq1/`, never in `content/`:
 
-# yarn
-yarn preview
+- `seq1/DOCUMENTATION.md` → `content/documentation.md`
+- `seq1/FEATURES.md` → `content/features.md`
+- `seq1/FAQ.md` → `content/faq.md`
 
-# bun
-bun run preview
-```
+Copy them again before each release (`cp ../seq1/DOCUMENTATION.md content/documentation.md`, and so on). Ceiling: CI cannot see `seq1/`, so the copy is manual and can drift if skipped.
 
-Check out the [deployment documentation](https://nuxt.com/docs/getting-started/deployment) for more information.
+## Kit Builder
+
+The `/kit-builder` page lets users create StepDeq-compatible drum and multisample kits entirely in the browser, then download a `.zip` ready to drop into the user kits folder.

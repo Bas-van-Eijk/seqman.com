@@ -93,25 +93,21 @@ When playing without Shift held, the button shows a spinning tape animation to i
 
 ### Q: I don't hear any sound, what should I check?
 
-1. Check the **Output Mode** in settings (Track button → Shift+Track → Settings):
-   - **MIDI**: Sends notes to your DAW - make sure your DAW is receiving MIDI
-   - **Sample**: Plays WAV files - make sure a drum kit is loaded
+1. Check **Output Mode** for the active drum machine in **Track Settings** (not the global info grid):
+   - **MIDI**: Sends notes to your DAW — make sure your DAW is receiving MIDI
+   - **Sample**: Plays WAV files — make sure a drum kit is loaded
 
-2. Check if tracks are muted (Shift+Sound to open mute view)
+2. Check if sounds are muted (Shift+Sound to open mute view)
 
-3. Check if the drum machine track is muted (in track select view)
+3. Check if the drum machine itself is muted (Track select, then hold Sound)
 
-4. Verify a drum kit is loaded (Shift+N to open kit select)
+4. Verify a drum kit is loaded (Shift+Step 4 to open kit browser)
 
 ### Q: My patterns aren't saving, why?
 
-The sequencer auto-saves when you:
+The sequencer marks changes dirty and **auto-saves to disk about every 5 seconds** while dirty. Saves also happen on stop and other state transitions.
 
-- Stop playback
-- Switch patterns
-- Exit the application
-
-Make sure you're not force-quitting the Stream Deck application.
+Make sure you're not force-quitting the Stream Deck application before the flush.
 
 ---
 
@@ -122,9 +118,9 @@ Make sure you're not force-quitting the Stream Deck application.
 - **Shift + Button**: Access secondary functions
 - **Shift + Play/Stop**: Safe stop (prevents accidental stops)
 - **Shift + Pattern**: Toggle between Pattern and Song mode
-- **Shift + Track**: Access MIDI settings
-- **Shift + Sound**: Open mute view
-- **Shift + N**: Open drum kit selector
+- **Shift + Track**: Access settings view
+- **Shift + Sound**: Toggle mute view
+- **Shift + Step 4**: Open kit browser (PGM)
 
 ### Performance Tips
 
@@ -135,4 +131,4 @@ Make sure you're not force-quitting the Stream Deck application.
 
 ---
 
-_For more information, see FEATURES.md_
+_For more information, see the Manual and Features at [seqman.com](https://www.seqman.com)._
