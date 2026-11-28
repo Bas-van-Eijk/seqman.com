@@ -2,7 +2,7 @@
 const route = useRoute()
 const router = useRouter()
 
-const showClose = computed(() => ['eula', 'privacy', 'documentation', 'features', 'faq', 'kit-builder'].some(p => route.path === `/${p}`))
+const showClose = computed(() => ['eula', 'privacy', 'documentation', 'features', 'screens', 'faq', 'kit-builder'].some(p => route.path === `/${p}`))
 const isFullWidth = computed(() => route.path === '/kit-builder')
 const isFullscreen = ref(false)
 
@@ -118,6 +118,8 @@ onUnmounted(() => {
       <NuxtLink to="/documentation">Manual</NuxtLink>
       <span class="sep">&middot;</span>
       <NuxtLink to="/features">Features</NuxtLink>
+      <span class="sep">&middot;</span>
+      <NuxtLink to="/screens">Screens</NuxtLink>
       <span class="sep">&middot;</span>
       <NuxtLink to="/faq">FAQ</NuxtLink>
       <span class="sep">&middot;</span>
