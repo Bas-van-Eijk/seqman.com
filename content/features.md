@@ -182,6 +182,7 @@ Customize the appearance of:
 - **Velocity / Pitch** — Per-step velocity (Mod = pitch)
 - **Master FX** — Master bus insert FX chain
 - **Per-sound / Per-DM FX** — Insert FX chains (up to 20 slots)
+  - In a parameter view, Track and Pattern do nothing (Back leaves it)
 
 ### Settings View (Shift + Track)
 

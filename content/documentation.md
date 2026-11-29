@@ -147,6 +147,8 @@ Press **Shift + Step 6** (TRK FX) or enter via Track Settings. Apply FX per soun
 | 4-band EQ | EQ | Parametric equalizer |
 | Limiter | LIM | Brick-wall limiter |
 
+In the parameter view of an effect (Shift + slot), **Track** and **Pattern** do nothing, so you stay in the edit. Back leaves it. This applies to the per-sound, per-DM and master FX chains.
+
 ### Master Channel
 
 Press **Shift + Step 8** (MSTR). Opens the **master FX chain** — the same 17 FX types as per-track FX (including 4-band EQ and compressor as selectable slot types), applied to the master bus.
@@ -220,6 +222,126 @@ Press **Mod + Play** during playback to enter live record overdub. Finger-drum o
 ### Roll / Retrigger Mode
 
 Press **Shift + Mod** to toggle. When active, holding a step button triggers rapid-fire repeats at adjustable rates: 1/32, 1/24, 1/16, 1/12, 1/8, 1/4, 1/2. Use Track to increase rate, Pattern to decrease.
+
+---
+
+## Effect Parameters
+
+Two systems hold effect parameters. The tables below are the ranges, steps and defaults. Holding a button accelerates on all of them (see [Holding to Change Values](#holding-to-change-values)). A linear parameter with more than 60 steps from min to max uses the long ladder (×1 to ×64); the rest, and the frequencies, use the short one.
+
+### Track / DM / Master FX (`FX_PARAM_DEFS`)
+
+Used by sound, drum-machine and master FX slots. `Index` is the button (0 = first). Names and units come from `FX_PARAM_NAMES` and `FX_PARAM_UNITS`. A step marked *log* is a fraction of the value per tap (3 %), not a fixed amount.
+
+| Effect | Index | Label | Unit | Range | Step | Default |
+|---|---|---|---|---|---|---|
+| `chorus` | 0 | RATE | Hz | 0.1 to 10 | 0.1 | 1.5 |
+| `chorus` | 1 | DEPTH | % | 0 to 100 | 1 | 50 |
+| `chorus` | 2 | MIX | % | 0 to 100 | 1 | 50 |
+| `filter` | 0 | FREQ | Hz | 20 to 20000 | 0.03 (log, 3 %) | 1000 |
+| `filter` | 1 | Q | - | 0.1 to 20 | 0.1 | 1 |
+| `filter` | 2 | MIX | % | 0 to 100 | 1 | 100 |
+| `filter` | 3 | TYPE | - | 0 to 2 | 1 | 0 |
+| `delay` | 0 | TIME | s | 0.01 to 1 | 0.01 | 0.3 |
+| `delay` | 1 | FDBK | % | 0 to 95 | 1 | 40 |
+| `delay` | 2 | MIX | % | 0 to 100 | 1 | 30 |
+| `compressor` | 0 | THRS | dB | -60 to 0 | 1 | -24 |
+| `compressor` | 1 | RATIO | - | 1 to 20 | 1 | 4 |
+| `compressor` | 2 | ATK | ms | 0.1 to 100 | 0.1 | 3 |
+| `compressor` | 3 | REL | ms | 10 to 1000 | 1 | 250 |
+| `compressor` | 4 | SC SRC | - | -1 to 7 | 1 | -1 |
+| `compressor` | 5 | SC GN | dB | -60 to 12 | 1 | 0 |
+| `compressor` | 6 | SC MIX | % | 0 to 100 | 1 | 100 |
+| `wahwah` | 0 | FREQ | Hz | 100 to 3000 | 0.03 (log, 3 %) | 800 |
+| `wahwah` | 1 | Q | - | 0.5 to 20 | 0.1 | 5 |
+| `wahwah` | 2 | RATE | Hz | 0.1 to 10 | 0.1 | 2 |
+| `wahwah` | 3 | DEPTH | % | 0 to 100 | 1 | 80 |
+| `wahwah` | 4 | MIX | % | 0 to 100 | 1 | 100 |
+| `tremolo` | 0 | RATE | Hz | 0.1 to 20 | 0.1 | 4 |
+| `tremolo` | 1 | DEPTH | % | 0 to 100 | 1 | 50 |
+| `phaser` | 0 | RATE | Hz | 0.1 to 10 | 0.1 | 0.5 |
+| `phaser` | 1 | DEPTH | % | 0 to 100 | 1 | 70 |
+| `phaser` | 2 | FDBK | % | 0 to 95 | 1 | 40 |
+| `phaser` | 3 | MIX | % | 0 to 100 | 1 | 50 |
+| `bitcrusher` | 0 | BITS | - | 1 to 16 | 1 | 8 |
+| `bitcrusher` | 1 | RATE | % | 1 to 100 | 1 | 50 |
+| `bitcrusher` | 2 | MIX | % | 0 to 100 | 1 | 100 |
+| `moogFilter` | 0 | FREQ | Hz | 20 to 20000 | 0.03 (log, 3 %) | 1000 |
+| `moogFilter` | 1 | RESO | % | 0 to 100 | 1 | 40 |
+| `moogFilter` | 2 | MIX | % | 0 to 100 | 1 | 100 |
+| `pingPongDelay` | 0 | TIME | s | 0.01 to 1 | 0.01 | 0.25 |
+| `pingPongDelay` | 1 | FDBK | % | 0 to 95 | 1 | 40 |
+| `pingPongDelay` | 2 | MIX | % | 0 to 100 | 1 | 30 |
+| `reverb` | 0 | DECAY | s | 0.1 to 5 | 0.1 | 2 |
+| `reverb` | 1 | DAMP | % | 0 to 100 | 1 | 50 |
+| `reverb` | 2 | MIX | % | 0 to 100 | 1 | 30 |
+| `panner` | 0 | PAN | - | -100 to 100 | 1 | 0 |
+| `gain` | 0 | GAIN | dB | -24 to 24 | 1 | 0 |
+| `overdrive` | 0 | DRIVE | % | 0 to 100 | 1 | 50 |
+| `overdrive` | 1 | TONE | Hz | 20 to 20000 | 0.03 (log, 3 %) | 3000 |
+| `overdrive` | 2 | MIX | % | 0 to 100 | 1 | 50 |
+| `overdrive` | 3 | ALGO | - | 0 to 5 | 1 | 0 |
+| `cabinet` | 0 | MIX | % | 0 to 100 | 1 | 50 |
+| `cabinet` | 1 | TONE | Hz | 20 to 20000 | 0.03 (log, 3 %) | 2000 |
+| `eq4` | 0 | LOW | dB | -12 to 12 | 1 | 0 |
+| `eq4` | 1 | LM F | Hz | 100 to 2000 | 0.03 (log, 3 %) | 500 |
+| `eq4` | 2 | LM G | dB | -12 to 12 | 1 | 0 |
+| `eq4` | 3 | HM F | Hz | 1000 to 10000 | 0.03 (log, 3 %) | 3000 |
+| `eq4` | 4 | HM G | dB | -12 to 12 | 1 | 0 |
+| `eq4` | 5 | HIGH | dB | -12 to 12 | 1 | 0 |
+| `limiter` | 0 | CEIL | dB | -30 to 0 | 1 | -3 |
+| `limiter` | 1 | REL | ms | 10 to 500 | 1 | 100 |
+| `limiter` | 2 | MKUP | dB | 0 to 12 | 1 | 0 |
+
+### Performance FX (`PERF_FX_PARAM_DEFS`, `PERF_FX_COMMON_DEFS`)
+
+Used by the performance slots (Mod + BPM). Index 0 and 1 are rise and fade for every type. They exist only here: stored in beats (1 bar = 4 beats), shown as bars where possible. Wet and feedback are percent (0-100), like the track FX. Where a track effect has the same parameter, the range and step match that track effect. All values are whole numbers (percent, Hz, beats, drive). `Field` is the name stored on the slot.
+
+| Effect | Index | Field | Same as track FX | Range | Step | Default |
+|---|---|---|---|---|---|---|
+| all | 0 | `riseBeats` | - | 1 to 32 beats | 1 | 4 |
+| all | 1 | `fadeBeats` | - | 1 to 32 beats | 1 | 4 |
+| `delay` | 2 | `delayFeedback` | `delay` feedback | 0 to 95 | 1 | 40 |
+| `delay` | 3 | `delayWet` | `delay` mix | 0 to 100 | 1 | 70 |
+| `bitcrush` | 2 | `crushDrive` | - | 10 to 200 | 1 | 80 |
+| `bitcrush` | 3 | `crushWet` | `bitcrusher` mix | 0 to 100 | 1 | 80 |
+| `lpf` | 2 | `lpfFreq` | `filter` frequency, narrower range | 100 to 2000 | 0.03 (log, 3 %) | 200 |
+| `lpf` | 3 | `lpfWet` | `filter` mix | 0 to 100 | 1 | 100 |
+| `hpf` | 2 | `hpfFreq` | `filter` frequency, narrower range | 1000 to 10000 | 0.03 (log, 3 %) | 5000 |
+| `hpf` | 3 | `hpfWet` | `filter` mix | 0 to 100 | 1 | 100 |
+| `reverb` | 2 | `reverbWet` | `reverb` mix | 0 to 100 | 1 | 60 |
+| `ott` | 2 | `ottWet` | `reverb` mix (no track equivalent, same scale) | 0 to 100 | 1 | 80 |
+| `drumbuss` | 2 | `dbussDrive` | - | 1 to 20 | 1 | 4 |
+| `drumbuss` | 3 | `dbussWet` | `reverb` mix (no track equivalent, same scale) | 0 to 100 | 1 | 85 |
+
+Deliberate differences from the track FX:
+
+- Rise and fade exist only on the performance FX.
+- Delay time is fixed (a dotted eighth, synced to the BPM). The track delay has a time knob.
+- Bitcrush has `drive` (a gain into the crusher) instead of bits and rate.
+- Reverb has wet only, no decay or damping.
+- Filter sweeps use narrower ranges (LPF 100 to 2000 Hz, HPF 1000 to 10000 Hz, track filter 20 to 20000 Hz) and a fixed release sweep. No Q or type.
+- Defaults are stronger (a performance wants an audible effect), for example delay mix 70 against 30 on the track delay.
+- Type names differ: `bitcrush` (track: `bitcrusher`). `lpf` and `hpf` have no track equivalent. `ott`, `drumbuss`, `tapestop` and `fadeout` exist only as performance FX.
+- Tape stop is not in either table. Its floor (0.01 per tap) and ramp-down (0.1 bar per tap) accelerate on hold; ramp-up stays linear (1 beat per tap).
+
+---
+
+## Holding to Change Values
+
+One tap changes a value by one small step (for example 1 dB, 1 BPM, 1 note). Holding the button repeats the step; the longer you hold, the bigger the step. The repeat starts after 300 ms (500 ms for FX parameters and the mixer), then runs every 80 ms (BPM: every 50 ms). A hold that goes on for a while steps up through a ladder (×1, ×2, ×3, ×6) and then the next rung for longer holds. Releasing the button resets the ladder, so the next press starts at the smallest step again.
+
+| Value | Accelerates | Notes |
+|---|---|---|
+| FX parameters (sound, drum machine, master) | Yes | Frequencies move by 3% per tap (log). Params with more than 60 steps from min to max (compressor attack/release, limiter release, pan, percent params, delay time, filter Q) use the long ladder ×1 to ×64, doubling per rung. Others use ×1 to ×6. |
+| Performance FX (LPF/HPF/bitcrush freq, drive, wet, feedback, rise/fade) | Yes | Same helper as the FX parameters. |
+| Tape stop (floor, ramp-down) | Yes | Floor in 1% steps, ramp-down in 0.1 bar steps. Ramp-up stays linear (1 beat per step). |
+| Mixer volume | Yes | |
+| Sample trim (start/end) | Yes | Own ladder (×0.5, ×1, ×2, ×5). |
+| BPM | Yes | Ladder ×1–×6 per repeat, clamped to 40–240. |
+| Track note | Yes | Ladder ×1–×6, clamped to 0–127. |
+| Transpose | Yes | Ladder ×1–×6, clamped to ±48. Resets when the button is released. |
+| Navigation arrows (pattern, song, PGM, etc.) | No | Discrete steps through items. Accelerating would skip items. |
 
 ---
 
