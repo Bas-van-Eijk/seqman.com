@@ -472,24 +472,28 @@ StepDeq cannot send MIDI straight into Ableton. On macOS, use the built-in **IAC
 5. Under **Ports**, click **+** and name the port **StreamDeck-Out**.
 6. Click **Apply**.
 
+![IAC Driver with a port named StreamDeck-Out](/docs/iac-driver-setup.png)
+
 StepDeq looks for a MIDI port whose name contains "StreamDeck" first, and then for "IAC". `StreamDeck-Out` is found automatically. If no such port exists, StepDeq uses the first MIDI output it finds, which may be another device.
 
 **2. Receive the notes in Ableton**
 
-1. In Ableton Live, open **Preferences > Link, Tempo & MIDI**.
-2. Under **MIDI Ports**, find **IAC Driver StreamDeck-Out**. Set its **Input > Track** to **On**. Leave **Remote** off.
+1. In Ableton Live, open **Preferences > Link, Tempo & MIDI**, and scroll to **MIDI Ports**.
+2. On the **In: IAC Driver (StreamDeck-Out)** line, set **Track** to on. Sync, Remote and MPE stay off.
 3. Create a MIDI track with an instrument on it (for example a Drum Rack).
 4. On that track, set **MIDI From** to **IAC Driver** / **StreamDeck-Out**, and **Monitor** to **In**.
 5. Arm the track.
+
+![Ableton Live MIDI Ports: In and Out on IAC Driver (StreamDeck-Out)](/docs/ableton-midi-preferences.png)
 
 Each drum machine in StepDeq sends on its own MIDI channel (1–16, set in Track Settings). Either set the Ableton track to that channel, or leave it on **All Channels**.
 
 **3. (Optional) Let StepDeq follow Ableton's tempo**
 
-1. In Ableton's preferences, on the same **IAC Driver StreamDeck-Out** line, set **Output > Sync** to **On**. Ableton now sends MIDI clock to the port.
+1. In Ableton's preferences, on the **Out: IAC Driver (StreamDeck-Out)** line, set **Sync** to on. Ableton now sends MIDI clock to the port.
 2. In StepDeq, set **Clock Source** to **External** (Settings view, Shift + Track). StepDeq now follows the incoming clock and derives its BPM from it.
 
-Keep the Ableton output **Track** setting off, so the notes StepDeq sends do not loop back.
+The **Track** and **Remote** boxes on the Out line are on in the setup above. StepDeq does not need them. Do not route a track's MIDI output to this port, or StepDeq's notes come back into Ableton.
 
 ---
 
