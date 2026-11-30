@@ -452,9 +452,11 @@ StepDeq sends MIDI note on/off messages through the system's virtual MIDI ports.
 
 Each drum machine can be assigned its own MIDI output channel (1–16) via Track Settings.
 
+Notes are sent from their own thread at the moment they are due, so a busy deck (switching views, saving) does not make them late.
+
 ### Input
 
-- **MIDI Clock**: Sync to external clock (24 PPQ). Automatically derives BPM.
+- **MIDI Clock**: Sync to external clock (24 PPQ). StepDeq follows both the tempo and the beat position of the clock pulses, so it stays in time with the master. When the clock stops, playback stops.
 - **Start/Stop/Continue**: Responds to transport messages (Continue is treated like Start).
 - **Note input**: External MIDI notes can trigger sounds.
 - **Per-DM MIDI input channels** configurable via Track Settings.
@@ -491,7 +493,7 @@ Each drum machine in StepDeq sends on its own MIDI channel (1–16, set in Track
 **3. (Optional) Let StepDeq follow Ableton's tempo**
 
 1. In Ableton's preferences, on the **Out: IAC Driver (StreamDeck-Out)** line, set **Sync** to on. Ableton now sends MIDI clock to the port.
-2. In StepDeq, set **Clock Source** to **External** (Settings view, Shift + Track). StepDeq now follows the incoming clock and derives its BPM from it.
+2. In StepDeq, set **Clock Source** to **External** (Settings view, Shift + Track). StepDeq now starts and stops with Ableton and follows its tempo and beat. Changing the Clock Source while playing stops playback.
 
 The **Track** and **Remote** boxes on the Out line are on in the setup above. StepDeq does not need them. Do not route a track's MIDI output to this port, or StepDeq's notes come back into Ableton.
 
@@ -566,7 +568,7 @@ Changes are marked dirty and written to disk about every **5 seconds** while dir
 | Platform | Elgato Stream Deck (15 buttons) |
 | Runtime | Node.js 20 via Stream Deck SDK |
 | Audio engine | Web Audio API (`node-web-audio-api`) |
-| MIDI | easymidi / @julusian/midi |
+| MIDI | @julusian/midi (RtMidi), output on its own thread |
 | Rendering | Dynamic SVG generation (off-thread worker) |
 | Language | TypeScript |
 | Bundler | Rollup |
