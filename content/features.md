@@ -292,7 +292,7 @@ Other Shift combinations:
 
 - **Node.js** runtime via Stream Deck SDK
 - **Web Audio API** for sample playback
-- **MIDI** via easymidi library
+- **MIDI** via @julusian/midi (RtMidi), output on its own thread
 - **SVG** dynamic button rendering
 - **TypeScript** codebase
 - **Rollup** bundler
